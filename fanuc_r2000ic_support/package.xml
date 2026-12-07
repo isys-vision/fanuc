@@ -10,12 +10,23 @@
     <p>
       This package contains configuration data, 3D models and launch files
       for Fanuc R-2000iC manipulators. This includes the /125L, /165F, /210F,
-      /210L and /270F variants.
+      /210L, /210R and /270F variants.
     </p>
     <p>
       <b>Note</b>: for use with current ROS packages, the /210F is identical
       to the /165F and reuses the meshes, kinematic structure and the OPW
       parameters of the /165. Only the joint limits are different.
+    </p>
+    <p>
+      <b>Note</b>: the /210R is the 'rack mounted' variant (max. reach
+      3095 mm) and is <em>not</em> identical to the /210F: the distance between
+      the axis 1 and axis 2 rotation centers is 720 mm (vs. 312 mm for the
+      /165F and /210F) and the axis 2 height is 600 mm (vs. 670 mm). The meshes
+      of base_link and link_1 .. link_6 are convex hulls of the FANUC CAD
+      assembly <code>3D_R-2000iC_165R_210R_v04</code>; the collision meshes are
+      identical to the visual meshes. The individual axis 2 and axis 3 joint
+      limits are derived from the total motion ranges listed in the datasheet
+      and must be verified before use on hardware.
     </p>
     <p><b>Specifications</b>:</p>
     <ul>
@@ -23,14 +34,17 @@
       <li>R-2000iC/165F - "Conventional dress-out"</li>
       <li>R-2000iC/210F - "Conventional dress-out"</li>
       <li>R-2000iC/210L - "Conventional dress-out"</li>
+      <li>R-2000iC/210R - "Conventional dress-out" (rack mounted)</li>
       <li>R-2000iC/270F - "Conventional dress-out"</li>
     </ul>
     <p>
       Joint limits and maximum joint velocities are based on the information in
       the <em>FANUC Robot R-2000iC Mechanical Unit Operator's Manual</em>
-      version <em>B-83644EN/10</em>. All urdfs are based on the default motion
-      and joint velocity limits, unless noted otherwise (ie: no support for
-      high speed joints, extended / limited motion ranges or other options).
+      version <em>B-83644EN/10</em> and (for the /210R) on the
+      <em>FANUC R-2000iC/210R</em> datasheet <em>MDS-03893</em>. All urdfs are
+      based on the default motion and joint velocity limits, unless noted
+      otherwise (ie: no support for high speed joints, extended / limited
+      motion ranges or other options).
     </p>
     <p>
       Before using any of the configuration files and / or meshes included
